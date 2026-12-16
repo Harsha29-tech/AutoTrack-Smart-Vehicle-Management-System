@@ -1,0 +1,48 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTrack — Smart Vehicle Management System</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/autotrack.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand-mark">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect width="28" height="28" rx="7" fill="#2563EB"/>
+                <path d="M7 18L11.5 9H16.5L21 18H17.8L16.8 15.8H11.2L10.2 18H7ZM12.3 13.3H15.7L14 9.7L12.3 13.3Z" fill="#FFFFFF"/>
+            </svg>
+            <span>AutoTrack</span>
+        </div>
+        <nav>
+            <a class="nav-link ${activeNav == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
+            <a class="nav-link ${activeNav == 'vehicles' ? 'active' : ''}" href="${pageContext.request.contextPath}/vehicles">Vehicles</a>
+            <a class="nav-link ${activeNav == 'drivers' ? 'active' : ''}" href="${pageContext.request.contextPath}/drivers">Drivers</a>
+            <a class="nav-link ${activeNav == 'trips' ? 'active' : ''}" href="${pageContext.request.contextPath}/trips">Trips</a>
+            <a class="nav-link ${activeNav == 'maintenance' ? 'active' : ''}" href="${pageContext.request.contextPath}/maintenance">Maintenance</a>
+            <a class="nav-link ${activeNav == 'fuel' ? 'active' : ''}" href="${pageContext.request.contextPath}/fuel">Fuel Records</a>
+            <a class="nav-link ${activeNav == 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/reports">Reports</a>
+        </nav>
+    </aside>
+    <div class="main-area">
+        <header class="topbar">
+            <div>
+                <span style="font-size:13px; color:#64748b;">AutoTrack Fleet Operations</span>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <a class="btn-primary" style="text-decoration:none;" href="${pageContext.request.contextPath}/trips">Assign Trip</a>
+            </div>
+        </header>
+        <main class="content-body">
+            <c:if test="${not empty sessionScope.flashSuccess}">
+                <div class="flash-success">${sessionScope.flashSuccess}</div>
+                <c:remove var="flashSuccess" scope="session"/>
+            </c:if>
+            <c:if test="${not empty sessionScope.flashError}">
+                <div class="flash-error">${sessionScope.flashError}</div>
+                <c:remove var="flashError" scope="session"/>
+            </c:if>

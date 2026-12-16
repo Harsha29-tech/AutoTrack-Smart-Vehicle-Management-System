@@ -1,0 +1,6 @@
+{
+  "name": "AutoTrack - Smart Vehicle Management System",
+  "description": "Fleet operations dashboard for managing vehicles, drivers, trips, maintenance schedules, fuel expenses, and compliance alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
